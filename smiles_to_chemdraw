@@ -1,0 +1,35 @@
+import pandas as pd
+from rdkit import Chem
+from rdkit.Chem import AllChem
+
+# ===== 설정 =====
+excel_path = "1_filtered.xlsx"
+smiles_col = "Canonical SMILES"
+sdf_path = "molecules_for_chemdraw.sdf"
+# =================
+
+df = pd.read_excel(excel_path)
+
+if smiles_col not in df.columns:
+    raise ValueError(f"엑셀에 '{smiles_col}' 컬럼이 없습니다.")
+
+writer = Chem.SDWriter(sdf_path)
+
+for idx, smi in df[smiles_col].items():
+    if pd.isna(smi):
+        continue
+
+    mol = Chem.MolFromSmiles(str(smi))
+    if mol is None:
+        print(f"[무시] {idx}행: SMILES 파싱 실패 -> {smi}")
+        continue
+
+    AllChem.Compute2DCoords(mol)
+
+    # row 번호나 다른 컬럼을 이름으로 저장하고 싶으면 여기서 setProp
+    mol.SetProp("_Name", f"mol_{idx}")
+
+    writer.write(mol)
+
+writer.close()
+print(f"완료: '{sdf_path}' 생성. ChemDraw에서 열면 구조 자동 생성됨.")
