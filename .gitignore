@@ -1,0 +1,32 @@
+# Python and notebooks
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Local Python / conda environments (keep environment.yaml tracked)
+.venv/
+venv/
+env/
+envs/
+.conda/
+
+# Chemistry calculation outputs
+*.xyz
+*.log
+*.chk
+*.fchk
+*.gbw
+*.out
+*.hess
+*.engrad
+*.densities
+*.prop
+*.tmp
+
+# Local system files
+.DS_Store
+Thumbs.db
+
+# Default generated structure file
+molecules_for_chemdraw.sdf
